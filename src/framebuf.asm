@@ -3,22 +3,34 @@
 ; Allocates memory for frame buffer
 ; Sets carry flag if DOS memory allocation fails
 InitFrameBuffer:
+    push ax
+    push bx
     push es
+
     push cs
     pop es                       ; ES = our PSP segment
+
     mov bx, 1000h                ; Keep 64 KB
     mov ah, 4Ah
     int 21h
     jc InitFrameBuffer_Fail
+
     mov bx, FB_PARAS
     mov ah, 48h
     int 21h
     jc InitFrameBuffer_Fail
+
     mov [fb_seg], ax             ; Save allocated segment
-    clc                          ; Clear carry flag on success
+    clc                          ; Success
+    jmp InitFrameBuffer_Done
 
 InitFrameBuffer_Fail:
+    stc                          ; Failure
+
+InitFrameBuffer_Done:
     pop es
+    pop bx
+    pop ax
     ret
 
 ; Clears frame buffer for a new frame

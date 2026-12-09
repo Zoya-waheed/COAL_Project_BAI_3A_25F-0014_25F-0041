@@ -22,9 +22,12 @@ InitFont:
     ret
 
 
+
 ; Copies 8 bytes of one font character into char_buf
-; BX = character code
+; Stack: character code
 LoadGlyph:
+    push bp
+    mov bp, sp
     push ax
     push bx
     push cx
@@ -32,6 +35,7 @@ LoadGlyph:
     push di
     push ds
     push es
+    mov bx, [bp+4]
     and bx, 7Fh
     shl bx, 3
     add bx, [font_off]
@@ -51,7 +55,8 @@ LoadGlyph:
     pop cx
     pop bx
     pop ax
-    ret
+    pop bp
+    ret 2
 
 
 ; Draws one 8x8 character using set bits only
@@ -60,7 +65,7 @@ DrawChar:
     push bp
     mov bp, sp
     pusha
-    mov bx, [bp+6]
+    push word [bp+6]
     call LoadGlyph
     mov ax, [bp+8]
     mov di, ax
@@ -101,7 +106,7 @@ DrawCharBig:
     push bp
     mov bp, sp
     pusha
-    mov bx, [bp+6]
+    push word [bp+6]
     call LoadGlyph
     mov si, char_buf
     xor dx, dx                   ; row offset in pixels

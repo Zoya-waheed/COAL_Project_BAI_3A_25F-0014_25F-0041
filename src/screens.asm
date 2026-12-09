@@ -633,7 +633,7 @@ s_title      db 'SUPER MARIO', 0
 s_engine     db 'E  N  G  I  N  E', 0
 s_start      db 'START GAME', 0
 s_exit       db 'EXIT', 0
-s_team       db 'Group #XX | Partner A, Partner B', 0
+s_team       db 'Zoya | Aneeqa', 0
 s_paused     db 'PAUSED', 0
 s_resume     db 'Press P to resume', 0
 s_world11    db 'WORLD 1-1', 0
